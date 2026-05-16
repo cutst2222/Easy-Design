@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Easy Design",
+  "description": "Explore graphic design styles, art movements, palettes, references, and creative prompts.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Easy Design",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}
