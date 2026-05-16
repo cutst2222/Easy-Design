@@ -79,6 +79,28 @@ input:focus-visible,
   margin-bottom: 22px;
 }
 
+.brandLockup {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.brandLogo {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 16px 32px rgba(8, 8, 36, 0.18);
+}
+
+.popupApp .brandLogo {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+  border-radius: 15px;
+}
+
 .eyebrow {
   margin: 0 0 7px;
   color: var(--muted);
@@ -789,6 +811,10 @@ p {
 
   .appHeader {
     flex-direction: column;
+  }
+
+  .brandLockup {
+    gap: 12px;
   }
 
   .buttonRow {

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { allTags, obscurityLevels, styles } from "../data/styles.js";
 import { getRandomItem, makePrompt, matchesStyle } from "../lib/search.js";
 import { loadDesignState, saveDesignState } from "../lib/storage.js";
+import logo from "../assets/Screenshot 2026-05-16 182959.png";
 
 const openUrl = (url) => {
   window.open(url, "_blank", "noopener,noreferrer");
@@ -257,9 +258,12 @@ export function EasyDesignApp({ mode }) {
   return (
     <main className={`app ${isPopup ? "popupApp" : "libraryApp"}`}>
       <header className="appHeader">
-        <div>
-          <p className="eyebrow">Easy Design</p>
-          <h1>Style discovery for graphic designers</h1>
+        <div className="brandLockup">
+          <img className="brandLogo" src={logo} alt="Easy Design logo" />
+          <div>
+            <p className="eyebrow">Easy Design</p>
+            <h1>Style discovery for graphic designers</h1>
+          </div>
         </div>
         {isPopup ? (
           <button className="primaryButton" onClick={openLibrary}>
