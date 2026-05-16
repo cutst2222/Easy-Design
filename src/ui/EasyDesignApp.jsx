@@ -1,179 +1,16 @@
-import { ArrowUpRight, BookOpen, Copy, Dices, ExternalLink, Heart, Search, Shuffle, SlidersHorizontal, Sparkles, Star, X } from "lucide-react";
+import { BookOpen, Dices, Heart, Search, Shuffle, SlidersHorizontal, Sparkles, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import logo from "../assets/Screenshot 2026-05-16 182959.png";
 import { allTags, obscurityLevels, styles } from "../data/styles.js";
 import { getRandomItem, makePrompt, matchesStyle } from "../lib/search.js";
 import { loadDesignState, saveDesignState } from "../lib/storage.js";
-import logo from "../assets/Screenshot 2026-05-16 182959.png";
+import { copyText, openLibrary } from "./actions.js";
+import { DetailPanel } from "./DetailPanel.jsx";
+import { FilterPanel } from "./FilterPanel.jsx";
+import { PromptPanel } from "./PromptPanel.jsx";
+import { StyleCard } from "./StyleCard.jsx";
 
-const openUrl = (url) => {
-  window.open(url, "_blank", "noopener,noreferrer");
-};
-
-const openLibrary = () => {
-  const url = typeof chrome !== "undefined" && chrome.runtime
-    ? chrome.runtime.getURL("library.html")
-    : "/library.html";
-  openUrl(url);
-};
-
-const copyText = async (value) => {
-  await navigator.clipboard.writeText(value);
-};
-
-function Palette({ colors, large = false }) {
-  return (
-    <div className={`palette ${large ? "paletteLarge" : ""}`}>
-      {colors.map((color) => (
-        <button
-          className="swatch"
-          key={color}
-          style={{ backgroundColor: color }}
-          title={`Copy ${color}`}
-          onClick={(event) => {
-            event.stopPropagation();
-            copyText(color);
-          }}
-          aria-label={`Copy ${color}`}
-        />
-      ))}
-    </div>
-  );
-}
-
-function FavoriteButton({ active, onClick }) {
-  return (
-    <button className={`iconButton ${active ? "isActive" : ""}`} onClick={onClick} title={active ? "Remove favorite" : "Add favorite"} aria-label={active ? "Remove favorite" : "Add favorite"}>
-      <Heart size={17} fill={active ? "currentColor" : "none"} />
-    </button>
-  );
-}
-
-function StyleCard({ style, isFavorite, selected, mode, onFavorite, onSelect, onCopyPalette, onOpenLibrary, index = 0 }) {
-  const isPopup = mode === "popup";
-
-  return (
-    <article
-      className={`styleCard ${selected ? "isSelected" : ""}`}
-      onClick={() => onSelect(style)}
-      tabIndex={0}
-      style={{ animationDelay: `${Math.min(index, 10) * 42}ms` }}
-    >
-      <div className="cardTop">
-        <div>
-          <p className="eyebrow">{style.obscurity} / {style.era}</p>
-          <div className="titleLine">
-            <h3>{style.name}</h3>
-            {selected && <span className="selectedPill">Selected</span>}
-          </div>
-        </div>
-        <FavoriteButton active={isFavorite} onClick={(event) => {
-          event.stopPropagation();
-          onFavorite(style.id);
-        }} />
-      </div>
-      <p>{style.summary}</p>
-      <Palette colors={style.palette} />
-      <div className="tagRow">
-        {style.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
-      </div>
-      {isPopup && selected && (
-        <div className="inlineActions" onClick={(event) => event.stopPropagation()}>
-          <div className="referencePills">
-            {style.reference_links.slice(0, 4).map((link) => (
-              <button key={`${style.id}-${link.label}-${link.url}`} onClick={() => openUrl(link.url)}>
-                {link.label}<ArrowUpRight size={13} />
-              </button>
-            ))}
-          </div>
-          <div className="quickActionRow">
-            <button onClick={() => onCopyPalette(style)}><Copy size={14} /> Copy palette</button>
-            <button onClick={() => onFavorite(style.id)}>
-              <Heart size={14} fill={isFavorite ? "currentColor" : "none"} /> {isFavorite ? "Saved" : "Save"}
-            </button>
-            <button onClick={onOpenLibrary}><BookOpen size={14} /> Open Library</button>
-          </div>
-        </div>
-      )}
-    </article>
-  );
-}
-
-function PromptPanel({ prompt }) {
-  if (!prompt) {
-    return null;
-  }
-
-  return (
-    <section className="promptPanel" key={prompt.title}>
-      <div>
-        <p className="eyebrow">Creative prompt</p>
-        <h2>{prompt.title}</h2>
-      </div>
-      <Palette colors={prompt.palette} large />
-      <div className="promptGrid">
-        <p><strong>Type</strong>{prompt.typography}</p>
-        <p><strong>Layout</strong>{prompt.layout}</p>
-        <p><strong>Texture</strong>{prompt.texture}</p>
-      </div>
-      <div className="linkRow">
-        {prompt.links.slice(0, 5).map((link) => (
-          <button key={`${link.label}-${link.url}`} onClick={() => openUrl(link.url)}>
-            {link.label}<ExternalLink size={14} />
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function DetailPanel({ style, isFavorite, onFavorite, onClose }) {
-  if (!style) {
-    return (
-      <aside className="detailPanel emptyState">
-        <Sparkles size={22} />
-        <h2>Choose a style</h2>
-        <p>Select any card to inspect the movement, copy palette colors, and jump into visual references.</p>
-      </aside>
-    );
-  }
-
-  return (
-    <aside className="detailPanel" key={style.id}>
-      <div className="detailHead">
-        <div>
-          <p className="eyebrow">{style.origin}</p>
-          <h2>{style.name}</h2>
-        </div>
-        <button className="iconButton" onClick={onClose} title="Close detail" aria-label="Close detail">
-          <X size={18} />
-        </button>
-      </div>
-      <p>{style.description}</p>
-      <Palette colors={style.palette} large />
-      <button className="copyButton" onClick={() => copyText(style.palette.join(", "))}>
-        <Copy size={16} /> Copy palette
-      </button>
-      <div className="detailBlock">
-        <h3>Visual traits</h3>
-        <div className="tagRow">
-          {style.visual_traits.map((trait) => <span key={trait}>{trait}</span>)}
-        </div>
-      </div>
-      <div className="detailBlock">
-        <h3>Use it for</h3>
-        {style.suggested_uses.map((use) => <p key={use}>{use}</p>)}
-      </div>
-      <div className="detailActions">
-        <FavoriteButton active={isFavorite} onClick={() => onFavorite(style.id)} />
-        {style.reference_links.map((link) => (
-          <button key={`${link.label}-${link.url}`} onClick={() => openUrl(link.url)}>
-            {link.label}<ArrowUpRight size={14} />
-          </button>
-        ))}
-      </div>
-    </aside>
-  );
-}
+const featuredTags = ["print", "typography", "retro", "internet", "geometry", "neon", "poster", "texture", "ui", "fashion", "experimental", "craft"];
 
 export function EasyDesignApp({ mode }) {
   const isPopup = mode === "popup";
@@ -211,8 +48,7 @@ export function EasyDesignApp({ mode }) {
   const visibleStyles = isPopup ? filtered.slice(0, 6) : filtered;
   const favoriteStyles = styles.filter((style) => favorites.includes(style.id)).slice(0, 6);
   const recentStyles = recent.map((id) => styles.find((style) => style.id === id)).filter(Boolean).slice(0, 6);
-  const topTags = allTags.filter((tag) => ["print", "typography", "retro", "internet", "geometry", "neon", "poster", "texture", "ui", "fashion", "experimental", "craft"].includes(tag)).slice(0, 12);
-  const likedCount = favorites.length;
+  const topTags = allTags.filter((tag) => featuredTags.includes(tag)).slice(0, 12);
   const hasActiveFilters = query.trim() || activeTags.length > 0 || activeObscurity !== "all" || likedOnly;
   const filterCount = activeTags.length + (activeObscurity !== "all" ? 1 : 0) + (query.trim() ? 1 : 0);
 
@@ -227,10 +63,6 @@ export function EasyDesignApp({ mode }) {
     setFavorites((items) => items.includes(id) ? items.filter((item) => item !== id) : [id, ...items]);
   };
 
-  const toggleTag = (tag) => {
-    setActiveTags((items) => items.includes(tag) ? items.filter((item) => item !== tag) : [...items, tag]);
-  };
-
   const clearFilters = () => {
     setQuery("");
     setActiveTags([]);
@@ -239,10 +71,8 @@ export function EasyDesignApp({ mode }) {
   };
 
   const randomStyle = () => {
-    const pool = filtered.length ? filtered : styles;
-    const style = getRandomItem(pool);
+    const style = getRandomItem(filtered.length ? filtered : styles);
     selectStyle(style, "generated");
-    setPrompt(makePrompt(style));
   };
 
   const mashup = () => {
@@ -255,14 +85,21 @@ export function EasyDesignApp({ mode }) {
     setPrompt(makePrompt(first, second));
   };
 
+  const cardProps = {
+    mode,
+    onFavorite: toggleFavorite,
+    onSelect: selectStyle,
+    onCopyPalette: (style) => copyText(style.palette.join(", ")),
+    onOpenLibrary: openLibrary
+  };
+
   return (
     <main className={`app ${isPopup ? "popupApp" : "libraryApp"}`}>
       <header className="appHeader">
         <div className="brandLockup">
           <img className="brandLogo" src={logo} alt="Easy Design logo" />
-          <div>
-            <p className="eyebrow">Easy Design</p>
-            <h1>Style discovery for graphic designers</h1>
+          <div className="brandText">
+            <h1>Easy Design</h1>
           </div>
         </div>
         {isPopup ? (
@@ -283,7 +120,7 @@ export function EasyDesignApp({ mode }) {
           <button className="primaryButton" onClick={randomStyle}><Dices size={17} /> Surprise</button>
           <button className="ghostButton" onClick={mashup}><Shuffle size={17} /> Mashup</button>
           <button className={`ghostButton likedFilterToggle ${likedOnly ? "isActive" : ""}`} onClick={() => setLikedOnly((active) => !active)}>
-            <Heart size={17} fill={likedOnly ? "currentColor" : "none"} /> Liked{likedCount ? ` (${likedCount})` : ""}
+            <Heart size={17} fill={likedOnly ? "currentColor" : "none"} /> Liked{favorites.length ? ` (${favorites.length})` : ""}
           </button>
           {isPopup && (
             <button className={`ghostButton filterToggle ${filtersOpen || hasActiveFilters ? "isActive" : ""}`} onClick={() => setFiltersOpen((open) => !open)}>
@@ -294,29 +131,16 @@ export function EasyDesignApp({ mode }) {
       </section>
 
       {(!isPopup || filtersOpen || hasActiveFilters) && (
-        <section className="filterPanel">
-          <div className="chipRow">
-            {topTags.map((tag) => (
-              <button className={activeTags.includes(tag) ? "chip active" : "chip"} key={tag} onClick={() => toggleTag(tag)}>
-                {tag}
-              </button>
-            ))}
-          </div>
-
-          <div className="chipRow">
-            <button className={activeObscurity === "all" ? "chip active" : "chip"} onClick={() => setActiveObscurity("all")}>all</button>
-            {obscurityLevels.map((level) => (
-              <button className={activeObscurity === level ? "chip active" : "chip"} key={level} onClick={() => setActiveObscurity(level)}>
-                {level}
-              </button>
-            ))}
-            {hasActiveFilters && (
-              <button className="clearFilters" onClick={clearFilters}>
-                <X size={13} /> Clear filters
-              </button>
-            )}
-          </div>
-        </section>
+        <FilterPanel
+          topTags={topTags}
+          activeTags={activeTags}
+          activeObscurity={activeObscurity}
+          obscurityLevels={obscurityLevels}
+          hasActiveFilters={hasActiveFilters}
+          onToggleTag={(tag) => setActiveTags((items) => items.includes(tag) ? items.filter((item) => item !== tag) : [...items, tag])}
+          onSetObscurity={setActiveObscurity}
+          onClearFilters={clearFilters}
+        />
       )}
 
       <PromptPanel prompt={prompt} />
@@ -325,14 +149,10 @@ export function EasyDesignApp({ mode }) {
         <section className="currentDirection">
           <div className="sectionTitle">Current direction</div>
           <StyleCard
+            {...cardProps}
             style={selected}
-            mode={mode}
             selected
             isFavorite={favorites.includes(selected.id)}
-            onFavorite={toggleFavorite}
-            onSelect={selectStyle}
-            onCopyPalette={(item) => copyText(item.palette.join(", "))}
-            onOpenLibrary={openLibrary}
           />
         </section>
       )}
@@ -362,16 +182,12 @@ export function EasyDesignApp({ mode }) {
             <div className="cardGrid">
               {visibleStyles.map((style, index) => (
                 <StyleCard
+                  {...cardProps}
                   key={style.id}
                   style={style}
                   index={index}
-                  mode={mode}
                   selected={selectionSource === "browse" && selected?.id === style.id}
                   isFavorite={favorites.includes(style.id)}
-                  onFavorite={toggleFavorite}
-                  onSelect={selectStyle}
-                  onCopyPalette={(item) => copyText(item.palette.join(", "))}
-                  onOpenLibrary={openLibrary}
                 />
               ))}
             </div>
@@ -380,7 +196,7 @@ export function EasyDesignApp({ mode }) {
               <Sparkles size={20} />
               <h3>No styles found</h3>
               <p>Try a broader keyword or clear the current filters.</p>
-              {hasActiveFilters && <button className="clearFilters" onClick={clearFilters}>Clear filters</button>}
+              {hasActiveFilters && <button className="clearFilters" onClick={clearFilters}><X size={13} /> Clear filters</button>}
             </div>
           )}
         </div>

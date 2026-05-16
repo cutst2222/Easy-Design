@@ -1,19 +1,19 @@
 :root {
-  --ink: #080824;
-  --muted: #626477;
-  --canvas: #eee9e2;
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-strong: #fffdfa;
-  --line: rgba(8, 8, 36, 0.11);
-  --shadow: 0 24px 70px rgba(8, 8, 36, 0.12);
-  --shadow-soft: 0 14px 36px rgba(8, 8, 36, 0.1);
-  --navy: #060622;
-  --lavender: #d9c6ff;
-  --blue: #b9edf6;
-  --pink: #ffc8cd;
-  --mint: #ccefe3;
-  --cream: #fff5df;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ink: #050507;
+  --muted: #6f747d;
+  --canvas: #bdd2d1;
+  --app-surface: #f7f8fb;
+  --surface: rgba(255, 255, 255, 0.76);
+  --line: rgba(5, 5, 7, 0.08);
+  --shadow: 0 26px 70px rgba(38, 57, 68, 0.16);
+  --shadow-soft: 0 14px 34px rgba(38, 57, 68, 0.12);
+  --navy: #050507;
+  --lavender: #dec4ff;
+  --blue: #c7e6e5;
+  --pink: #ffe2df;
+  --mint: #cbe7e0;
+  --cream: #ffe8a8;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color: var(--ink);
   background: var(--canvas);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
@@ -29,9 +29,9 @@ body {
   margin: 0;
   min-width: 360px;
   background:
-    radial-gradient(circle at 12% 6%, rgba(217, 198, 255, 0.36), transparent 28%),
-    radial-gradient(circle at 88% 10%, rgba(185, 237, 246, 0.42), transparent 30%),
-    linear-gradient(135deg, #f7f2eb 0%, #ece6dc 100%);
+    radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.48), transparent 28%),
+    radial-gradient(circle at 88% 4%, rgba(255, 232, 168, 0.34), transparent 26%),
+    linear-gradient(135deg, #c6dad9 0%, #b8cfce 100%);
 }
 
 button,
@@ -46,23 +46,26 @@ button {
 button:focus-visible,
 input:focus-visible,
 .styleCard:focus-visible {
-  outline: 3px solid rgba(8, 8, 36, 0.28);
+  outline: 3px solid rgba(5, 5, 7, 0.24);
   outline-offset: 3px;
 }
 
 .app {
   min-height: 100vh;
   color: var(--ink);
-  animation: appIn 520ms var(--ease) both;
+  animation: appIn 560ms var(--ease) both;
 }
 
 .popupApp {
-  width: 430px;
+  width: 410px;
   min-height: 600px;
-  padding: 20px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 34px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.25)),
-    var(--canvas);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(247, 248, 251, 0.96)),
+    var(--app-surface);
+  box-shadow: 0 28px 80px rgba(38, 57, 68, 0.22);
 }
 
 .libraryApp {
@@ -73,7 +76,7 @@ input:focus-visible,
 
 .appHeader {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 22px;
   margin-bottom: 22px;
@@ -81,31 +84,43 @@ input:focus-visible,
 
 .brandLockup {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 15px;
 }
 
+.brandText {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+}
+
 .brandLogo {
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
-  border-radius: 18px;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border-radius: 20px;
   object-fit: cover;
-  box-shadow: 0 16px 32px rgba(8, 8, 36, 0.18);
+  box-shadow: 0 18px 34px rgba(38, 57, 68, 0.2);
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+
+.brandLogo:hover {
+  transform: translateY(-3px) rotate(-2deg) scale(1.04);
+  box-shadow: 0 22px 42px rgba(38, 57, 68, 0.24);
 }
 
 .popupApp .brandLogo {
   width: 48px;
   height: 48px;
   flex-basis: 48px;
-  border-radius: 15px;
+  border-radius: 17px;
 }
 
 .eyebrow {
   margin: 0 0 7px;
   color: var(--muted);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -119,25 +134,25 @@ p {
 
 h1 {
   max-width: 760px;
-  margin-bottom: 0;
+  margin: 0;
   color: var(--ink);
-  font-size: 54px;
-  font-weight: 650;
+  font-size: 56px;
+  font-weight: 850;
   letter-spacing: 0;
-  line-height: 0.95;
+  line-height: 0.96;
 }
 
 .popupApp h1 {
-  max-width: 310px;
-  font-size: 40px;
-  line-height: 0.96;
+  max-width: 300px;
+  font-size: 36px;
+  line-height: 0.98;
 }
 
 h2 {
   margin-bottom: 10px;
   color: var(--ink);
-  font-size: 28px;
-  font-weight: 650;
+  font-size: 27px;
+  font-weight: 850;
   letter-spacing: 0;
   line-height: 1;
 }
@@ -146,7 +161,7 @@ h3 {
   margin-bottom: 9px;
   color: var(--ink);
   font-size: 20px;
-  font-weight: 680;
+  font-weight: 850;
   letter-spacing: 0;
   line-height: 1.08;
 }
@@ -176,9 +191,17 @@ p {
   padding: 0 17px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 28px rgba(8, 8, 36, 0.06);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 14px 30px rgba(38, 57, 68, 0.08);
   backdrop-filter: blur(18px);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease), background 300ms var(--ease);
+}
+
+.searchBox:focus-within {
+  border-color: rgba(5, 5, 7, 0.18);
+  background: #ffffff;
+  box-shadow: 0 18px 36px rgba(38, 57, 68, 0.14);
+  transform: translateY(-2px);
 }
 
 .searchBox input {
@@ -190,7 +213,7 @@ p {
 }
 
 .searchBox input::placeholder {
-  color: rgba(98, 100, 119, 0.78);
+  color: rgba(111, 116, 125, 0.78);
 }
 
 .buttonRow,
@@ -225,9 +248,9 @@ p {
   border-radius: 999px;
   background: var(--navy);
   color: #ffffff;
-  box-shadow: 0 14px 30px rgba(8, 8, 36, 0.18);
+  box-shadow: 0 16px 34px rgba(5, 5, 7, 0.2);
   font-weight: 760;
-  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease), background 260ms var(--ease), border-color 260ms var(--ease);
+  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), background 280ms var(--ease), border-color 280ms var(--ease);
 }
 
 .ghostButton,
@@ -238,10 +261,10 @@ p {
 .referencePills button,
 .quickActionRow button,
 .clearFilters {
-  border-color: rgba(8, 8, 36, 0.12);
-  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(5, 5, 7, 0.1);
+  background: rgba(255, 255, 255, 0.84);
   color: var(--ink);
-  box-shadow: 0 10px 24px rgba(8, 8, 36, 0.07);
+  box-shadow: 0 12px 24px rgba(38, 57, 68, 0.08);
 }
 
 .primaryButton:hover,
@@ -253,8 +276,8 @@ p {
 .referencePills button:hover,
 .quickActionRow button:hover,
 .clearFilters:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 36px rgba(8, 8, 36, 0.16);
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 22px 42px rgba(38, 57, 68, 0.18);
 }
 
 .primaryButton:active,
@@ -277,21 +300,22 @@ p {
   width: 38px;
   height: 38px;
   flex: 0 0 38px;
-  border: 1px solid rgba(8, 8, 36, 0.1);
+  border: 1px solid rgba(5, 5, 7, 0.1);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.88);
   color: var(--ink);
-  box-shadow: 0 10px 22px rgba(8, 8, 36, 0.08);
-  transition: transform 240ms var(--ease), background 240ms var(--ease), color 240ms var(--ease), box-shadow 240ms var(--ease);
+  box-shadow: 0 14px 26px rgba(38, 57, 68, 0.1);
+  transition: transform 260ms var(--ease), background 260ms var(--ease), color 260ms var(--ease), box-shadow 260ms var(--ease);
 }
 
 .iconButton:hover {
-  transform: translateY(-1px) scale(1.03);
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 18px 34px rgba(38, 57, 68, 0.16);
 }
 
 .iconButton.isActive {
   border-color: rgba(255, 101, 132, 0.34);
-  background: #ffe5ec;
+  background: var(--pink);
   color: #d9285f;
 }
 
@@ -303,9 +327,9 @@ p {
   margin-bottom: 12px;
   padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.66);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.42);
-  box-shadow: 0 10px 24px rgba(8, 8, 36, 0.06);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 14px 28px rgba(38, 57, 68, 0.08);
   animation: contentFade 260ms var(--ease) both;
 }
 
@@ -315,7 +339,7 @@ p {
 
 .filterToggle.isActive,
 .likedFilterToggle.isActive {
-  border-color: rgba(8, 8, 36, 0.22);
+  border-color: rgba(5, 5, 7, 0.22);
   background: var(--navy);
   color: #ffffff;
 }
@@ -323,26 +347,39 @@ p {
 .chip {
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid rgba(8, 8, 36, 0.12);
+  border: 1px solid rgba(5, 5, 7, 0.1);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.78);
   color: var(--ink);
-  box-shadow: 0 8px 18px rgba(8, 8, 36, 0.05);
+  box-shadow: 0 10px 20px rgba(38, 57, 68, 0.07);
   font-size: 12px;
   font-weight: 760;
-  transition: transform 260ms var(--ease), background 260ms var(--ease), color 260ms var(--ease), box-shadow 260ms var(--ease);
+  transition: transform 280ms var(--ease), background 280ms var(--ease), color 280ms var(--ease), box-shadow 280ms var(--ease);
+}
+
+.chip:nth-child(3n + 1) {
+  background: rgba(255, 232, 168, 0.9);
+}
+
+.chip:nth-child(3n + 2) {
+  background: rgba(255, 226, 223, 0.9);
+}
+
+.chip:nth-child(3n + 3) {
+  background: rgba(203, 231, 224, 0.9);
 }
 
 .chip:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.86);
+  transform: translateY(-3px) scale(1.03);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 30px rgba(38, 57, 68, 0.13);
 }
 
 .chip.active {
   border-color: transparent;
   background: var(--navy);
   color: #ffffff;
-  box-shadow: 0 14px 28px rgba(8, 8, 36, 0.16);
+  box-shadow: 0 16px 32px rgba(5, 5, 7, 0.2);
 }
 
 .promptPanel {
@@ -351,18 +388,24 @@ p {
   margin: 18px 0 20px;
   padding: 22px;
   border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 30px;
+  border-radius: 34px;
   background:
-    linear-gradient(135deg, rgba(255, 200, 205, 0.88), rgba(217, 198, 255, 0.68) 48%, rgba(185, 237, 246, 0.72)),
+    linear-gradient(135deg, rgba(222, 196, 255, 0.96), rgba(222, 196, 255, 0.82) 46%, rgba(255, 226, 223, 0.9)),
     var(--surface);
   box-shadow: var(--shadow-soft);
   animation: contentFade 420ms var(--ease) both;
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+
+.promptPanel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px rgba(38, 57, 68, 0.18);
 }
 
 .popupApp .promptPanel {
   margin: 12px 0 14px;
   padding: 16px;
-  border-radius: 24px;
+  border-radius: 28px;
 }
 
 .popupApp .promptPanel h2 {
@@ -398,7 +441,7 @@ p {
   width: 180px;
   height: 180px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.34);
   content: "";
   filter: blur(8px);
 }
@@ -415,18 +458,14 @@ p {
   margin: 14px 0;
 }
 
-.popupApp .promptGrid {
-  grid-template-columns: 1fr;
-}
-
 .promptGrid p {
   min-height: 104px;
   margin-bottom: 0;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.56);
-  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  border-radius: 24px;
   background: rgba(255, 255, 255, 0.5);
-  color: rgba(8, 8, 36, 0.72);
+  color: rgba(5, 5, 7, 0.72);
 }
 
 .promptGrid strong {
@@ -478,46 +517,46 @@ p {
 .styleCard {
   min-height: 230px;
   padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  border-radius: 28px;
-  background: var(--surface-strong);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-soft);
   outline: none;
   transform: translateY(10px);
   animation: cardIn 520ms var(--ease) both;
-  transition: transform 320ms var(--ease), border-color 320ms var(--ease), box-shadow 320ms var(--ease), background 320ms var(--ease);
+  transition: transform 360ms var(--ease), border-color 360ms var(--ease), box-shadow 360ms var(--ease), background 360ms var(--ease);
 }
 
 .styleCard:nth-child(5n + 1) {
-  background: linear-gradient(145deg, rgba(217, 198, 255, 0.9), rgba(255, 255, 255, 0.78));
+  background: linear-gradient(145deg, rgba(222, 196, 255, 0.92), rgba(255, 255, 255, 0.84));
 }
 
 .styleCard:nth-child(5n + 2) {
-  background: linear-gradient(145deg, rgba(185, 237, 246, 0.9), rgba(255, 255, 255, 0.76));
+  background: linear-gradient(145deg, rgba(199, 230, 229, 0.94), rgba(255, 255, 255, 0.84));
 }
 
 .styleCard:nth-child(5n + 3) {
-  background: linear-gradient(145deg, rgba(255, 200, 205, 0.9), rgba(255, 255, 255, 0.76));
+  background: linear-gradient(145deg, rgba(255, 226, 223, 0.94), rgba(255, 255, 255, 0.84));
 }
 
 .styleCard:nth-child(5n + 4) {
-  background: linear-gradient(145deg, rgba(204, 239, 227, 0.9), rgba(255, 255, 255, 0.76));
+  background: linear-gradient(145deg, rgba(203, 231, 224, 0.94), rgba(255, 255, 255, 0.84));
 }
 
 .styleCard:nth-child(5n + 5) {
-  background: linear-gradient(145deg, rgba(255, 245, 223, 0.96), rgba(255, 255, 255, 0.8));
+  background: linear-gradient(145deg, rgba(255, 232, 168, 0.84), rgba(255, 255, 255, 0.86));
 }
 
 .styleCard:hover,
 .styleCard:focus {
-  border-color: rgba(8, 8, 36, 0.16);
-  box-shadow: 0 28px 60px rgba(8, 8, 36, 0.16);
-  transform: translateY(-6px) scale(1.012);
+  border-color: rgba(5, 5, 7, 0.14);
+  box-shadow: 0 30px 64px rgba(38, 57, 68, 0.2);
+  transform: translateY(-7px) scale(1.014);
 }
 
 .styleCard.isSelected {
-  border-color: rgba(8, 8, 36, 0.24);
-  box-shadow: 0 30px 70px rgba(8, 8, 36, 0.19), inset 0 0 0 2px rgba(255, 255, 255, 0.54);
+  border-color: rgba(5, 5, 7, 0.2);
+  box-shadow: 0 32px 76px rgba(38, 57, 68, 0.22), inset 0 0 0 2px rgba(255, 255, 255, 0.64);
 }
 
 .popupApp .styleCard {
@@ -527,7 +566,7 @@ p {
 
 .popupApp .styleCard.isSelected {
   background:
-    linear-gradient(145deg, rgba(185, 237, 246, 0.95), rgba(255, 200, 205, 0.74) 58%, rgba(255, 255, 255, 0.76));
+    linear-gradient(145deg, rgba(199, 230, 229, 0.98), rgba(222, 196, 255, 0.82) 58%, rgba(255, 255, 255, 0.84));
 }
 
 .titleLine {
@@ -557,7 +596,7 @@ p {
 .inlineActions {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid rgba(8, 8, 36, 0.1);
+  border-top: 1px solid rgba(5, 5, 7, 0.09);
   animation: contentFade 280ms var(--ease) both;
 }
 
@@ -578,7 +617,7 @@ p {
 }
 
 .quickActionRow button {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .cardTop,
@@ -603,15 +642,16 @@ p {
 .swatch {
   width: 100%;
   min-height: 31px;
-  border: 2px solid rgba(255, 255, 255, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.78);
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgba(8, 8, 36, 0.08), 0 7px 14px rgba(8, 8, 36, 0.08);
-  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+  box-shadow: inset 0 0 0 1px rgba(5, 5, 7, 0.08), 0 8px 16px rgba(38, 57, 68, 0.1);
+  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), filter 280ms var(--ease);
 }
 
 .swatch:hover {
-  transform: scaleY(1.16) translateY(-1px);
-  box-shadow: inset 0 0 0 1px rgba(8, 8, 36, 0.08), 0 12px 24px rgba(8, 8, 36, 0.13);
+  transform: scaleY(1.22) translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(5, 5, 7, 0.08), 0 16px 28px rgba(38, 57, 68, 0.16);
+  filter: saturate(1.18);
 }
 
 .paletteLarge .swatch {
@@ -624,11 +664,17 @@ p {
   min-height: 28px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.52);
-  color: rgba(8, 8, 36, 0.7);
-  box-shadow: inset 0 0 0 1px rgba(8, 8, 36, 0.06);
+  background: rgba(255, 255, 255, 0.56);
+  color: rgba(5, 5, 7, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(5, 5, 7, 0.06);
   font-size: 11px;
   font-weight: 760;
+  transition: transform 260ms var(--ease), background 260ms var(--ease);
+}
+
+.tagRow span:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.86);
 }
 
 .detailPanel {
@@ -637,11 +683,17 @@ p {
   overflow: hidden;
   padding: 22px;
   border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 32px;
-  background: rgba(255, 255, 255, 0.72);
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.78);
   box-shadow: var(--shadow);
   backdrop-filter: blur(22px);
   animation: contentFade 420ms var(--ease) both;
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+
+.detailPanel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 32px 76px rgba(38, 57, 68, 0.2);
 }
 
 .detailBlock {
@@ -678,11 +730,17 @@ p {
   padding: 12px 16px;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow: 0 12px 28px rgba(8, 8, 36, 0.08);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 14px 28px rgba(38, 57, 68, 0.1);
   color: var(--ink);
   text-align: center;
   font-weight: 850;
+  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+}
+
+.counter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(38, 57, 68, 0.14);
 }
 
 .miniList {
@@ -699,8 +757,8 @@ p {
   gap: 8px;
   padding: 22px;
   border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.68);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.72);
   box-shadow: var(--shadow-soft);
 }
 
@@ -727,7 +785,7 @@ p {
   margin-top: -2px;
   margin-bottom: 10px;
   padding: 10px;
-  border-radius: 22px;
+  border-radius: 24px;
 }
 
 .popupApp .sectionTitle {
@@ -735,13 +793,13 @@ p {
 }
 
 .popupApp .miniList {
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 @keyframes appIn {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.99);
+    transform: translateY(14px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -752,7 +810,7 @@ p {
 @keyframes cardIn {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.98);
+    transform: translateY(18px) scale(0.975);
   }
   to {
     opacity: 1;
@@ -763,7 +821,7 @@ p {
 @keyframes contentFade {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -790,7 +848,7 @@ p {
   }
 
   h1 {
-    font-size: 38px;
+    font-size: 40px;
   }
 }
 
@@ -803,6 +861,7 @@ p {
     width: 100vw;
     min-height: 600px;
     padding: 18px;
+    border-radius: 0;
   }
 
   .popupApp h1 {
@@ -814,6 +873,7 @@ p {
   }
 
   .brandLockup {
+    align-items: center;
     gap: 12px;
   }
 
@@ -839,16 +899,24 @@ p {
     transition-duration: 1ms !important;
   }
 
+  .brandLogo,
+  .brandLogo:hover,
   .styleCard,
   .styleCard:hover,
   .styleCard:focus,
+  .promptPanel,
+  .promptPanel:hover,
+  .detailPanel,
+  .detailPanel:hover,
   .primaryButton:hover,
   .ghostButton:hover,
   .copyButton:hover,
   .linkRow button:hover,
   .detailActions button:hover,
   .miniList button:hover,
-  .swatch:hover {
+  .swatch:hover,
+  .chip:hover,
+  .tagRow span:hover {
     transform: none;
   }
 }
